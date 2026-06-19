@@ -1,0 +1,15 @@
+{
+  "name": "yado",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yapon mehmonxonalari bron qilish platformasi",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm run start:dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "dev:api": "npm run start:dev --prefix backend",
+    "dev:web": "npm run dev --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
