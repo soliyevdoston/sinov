@@ -4,17 +4,18 @@ export function Footer() {
       <div className="f-col">
         <div className="f-mark jp">宿</div>
         <p>
-          A small collection of Japanese stays — chosen for stillness, not for
-          show. Reserve directly, arrive slowly.
+          Yaponiyaning sokin maskanlari to‘plami — dabdaba uchun emas,
+          osudalik uchun saralangan. To‘g‘ridan-to‘g‘ri buyurtma bering,
+          shoshilmay yashang.
         </p>
       </div>
       <div className="f-col">
-        <div className="label">Contact</div>
-        <p>hello@yado.jp · Kyoto · 京都</p>
+        <div className="label">Aloqa</div>
+        <p>salom@yado.uz · Toshkent, O‘zbekiston</p>
       </div>
       <div className="f-col">
         <div className="label">© 2026 Yado</div>
-        <p>Built with Next.js & NestJS.</p>
+        <p>Next.js asosida ishlab chiqilgan demo.</p>
       </div>
     </footer>
   );

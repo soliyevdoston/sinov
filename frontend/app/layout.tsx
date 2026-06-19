@@ -31,9 +31,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'YADO — 宿 · Japanese stays',
+  title: 'YADO — 宿 · Yapon mehmonxonalari',
   description:
-    'A small, careful collection of Japanese ryokan, onsen and hotels. Reserve a room.',
+    'Yaponiyaning ryokan, onsen va mehmonxonalari to‘plami. Onlayn xona band qiling.',
 };
 
 export default function RootLayout({

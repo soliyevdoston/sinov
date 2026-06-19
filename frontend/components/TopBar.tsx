@@ -9,9 +9,9 @@ export function TopBar() {
           <span className="name">Yado</span>
         </Link>
         <nav className="nav">
-          <Link href="/#stays">Stays</Link>
-          <Link href="/#about">Philosophy</Link>
-          <Link href="/manage">My booking</Link>
+          <Link href="/#stays">Maskanlar</Link>
+          <Link href="/#about">Biz haqimizda</Link>
+          <Link href="/manage">Buyurtmalarim</Link>
         </nav>
       </div>
     </header>

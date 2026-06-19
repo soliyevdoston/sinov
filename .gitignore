@@ -3,5 +3,6 @@ dist
 .next
 out
 *.log
+*.tsbuildinfo
 .DS_Store
 .env*.local

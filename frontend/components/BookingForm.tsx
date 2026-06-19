@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { Hotel, Room, API, yen } from '../lib/api';
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import { Hotel, Room, yen } from '../lib/api';
 
 function todayISO(offsetDays = 0) {
   const d = new Date();
@@ -11,138 +11,143 @@ function todayISO(offsetDays = 0) {
 }
 
 function nights(checkIn: string, checkOut: string) {
-  if (!checkIn || !checkOut) return 0;
+  if (!checkIn || !checkOut) return 1;
   const a = new Date(checkIn + 'T00:00:00Z').getTime();
   const b = new Date(checkOut + 'T00:00:00Z').getTime();
   const n = Math.round((b - a) / 86_400_000);
-  return n > 0 ? n : 0;
+  return n > 0 ? n : 1;
 }
 
 export function BookingForm({ hotel, room }: { hotel: Hotel; room: Room }) {
-  const router = useRouter();
   const [guestName, setGuestName] = useState('');
-  const [email, setEmail] = useState('');
+  const [contact, setContact] = useState('');
   const [checkIn, setCheckIn] = useState(todayISO(7));
   const [checkOut, setCheckOut] = useState(todayISO(9));
   const [guests, setGuests] = useState(2);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState('');
-  const [avail, setAvail] = useState<{
-    remaining: number;
-    available: boolean;
-  } | null>(null);
+  const [done, setDone] = useState(false);
+  const [code, setCode] = useState('');
 
   const n = nights(checkIn, checkOut);
   const total = useMemo(() => n * room.pricePerNight, [n, room]);
 
-  // live availability whenever dates change
-  useEffect(() => {
-    let cancelled = false;
-    if (n < 1) {
-      setAvail(null);
-      return;
-    }
-    const q = new URLSearchParams({
-      hotelId: hotel.id,
-      roomId: room.id,
-      checkIn,
-      checkOut,
-    });
-    fetch(`${API}/bookings/availability?${q.toString()}`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (!cancelled) setAvail(d);
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [hotel.id, room.id, checkIn, checkOut, n]);
-
-  const canSubmit =
-    guestName.trim() &&
-    /\S+@\S+\.\S+/.test(email) &&
-    n >= 1 &&
-    guests >= 1 &&
-    guests <= room.capacity &&
-    avail?.available !== false &&
-    !submitting;
-
-  async function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent) {
     e.preventDefault();
-    setError('');
-    setSubmitting(true);
-    try {
-      const res = await fetch(`${API}/bookings`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          hotelId: hotel.id,
-          roomId: room.id,
-          guestName: guestName.trim(),
-          email: email.trim(),
-          checkIn,
-          checkOut,
-          guests,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(
-          Array.isArray(data?.message)
-            ? data.message.join(', ')
-            : data?.message ?? 'Booking failed',
-        );
-      }
-      router.push(`/booking/${data.code}`);
-    } catch (err: any) {
-      setError(err.message ?? 'Something went wrong');
-      setSubmitting(false);
-    }
+    // Demo: backend yo'q — buyurtma shu yerda "qabul qilinadi"
+    const c =
+      'YAD-' +
+      Math.floor(1000 + Math.random() * 9000).toString();
+    setCode(c);
+    setDone(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // ── Muvaffaqiyat holati ──────────────────────────────────
+  if (done) {
+    return (
+      <section className="confirm">
+        <div className="seal jp pop">✓</div>
+        <h1>Buyurtma berildi</h1>
+        <div className="code">{code}</div>
+        <p
+          style={{
+            color: 'var(--ink-soft)',
+            marginTop: 16,
+            maxWidth: '46ch',
+            marginInline: 'auto',
+          }}
+        >
+          Rahmat{guestName ? `, ${guestName}` : ''}! Buyurtmangiz qabul qilindi.
+          Tasdiq ma‘lumotlari{contact ? ` (${contact})` : ''} orqali
+          yuboriladi. Kelishda ushbu kodni ko‘rsating.
+        </p>
+
+        <div className="confirm-card">
+          <div className="sline">
+            <span className="sl">Maskan</span>
+            <span>{hotel.name}</span>
+          </div>
+          <div className="sline">
+            <span className="sl">Xona</span>
+            <span>{room.type}</span>
+          </div>
+          <div className="sline">
+            <span className="sl">Manzil</span>
+            <span>
+              {hotel.city}, {hotel.region}
+            </span>
+          </div>
+          <div className="sline">
+            <span className="sl">Sana</span>
+            <span>
+              {checkIn} → {checkOut} · {n} kecha
+            </span>
+          </div>
+          <div className="sline">
+            <span className="sl">Mehmonlar</span>
+            <span>{guests}</span>
+          </div>
+          <div className="stotal">
+            <span className="label">Jami</span>
+            <span className="t">{yen(total)}</span>
+          </div>
+        </div>
+
+        <div
+          style={{
+            marginTop: 32,
+            display: 'flex',
+            gap: 12,
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+          }}
+        >
+          <Link href="/" className="btn">
+            ← Bosh sahifa
+          </Link>
+          <Link href={`/hotels/${hotel.id}`} className="btn ghost">
+            Maskanga qaytish
+          </Link>
+        </div>
+      </section>
+    );
+  }
+
+  // ── Buyurtma formasi ─────────────────────────────────────
   return (
     <form className="form-grid" onSubmit={submit}>
       <div>
-        {error && <div className="notice err">{error}</div>}
-
         <div className="field">
-          <label>Full name</label>
+          <label>To‘liq ism</label>
           <input
             value={guestName}
             onChange={(e) => setGuestName(e.target.value)}
-            placeholder="Yamada Tarō"
-            required
+            placeholder="Ismingiz"
           />
         </div>
 
         <div className="field">
-          <label>Email</label>
+          <label>Telefon yoki email</label>
           <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            required
+            value={contact}
+            onChange={(e) => setContact(e.target.value)}
+            placeholder="+998 90 123 45 67"
           />
         </div>
 
         <div className="field">
           <div className="row">
             <div>
-              <label>Check in</label>
+              <label>Kelish sanasi</label>
               <input
                 type="date"
-                min={todayISO()}
                 value={checkIn}
                 onChange={(e) => setCheckIn(e.target.value)}
               />
             </div>
             <div>
-              <label>Check out</label>
+              <label>Ketish sanasi</label>
               <input
                 type="date"
-                min={checkIn}
                 value={checkOut}
                 onChange={(e) => setCheckOut(e.target.value)}
               />
@@ -151,41 +156,31 @@ export function BookingForm({ hotel, room }: { hotel: Hotel; room: Room }) {
         </div>
 
         <div className="field">
-          <label>Guests (max {room.capacity})</label>
+          <label>Mehmonlar ({room.capacity} kishigacha)</label>
           <select
             value={guests}
             onChange={(e) => setGuests(Number(e.target.value))}
           >
-            {Array.from({ length: room.capacity }, (_, i) => i + 1).map(
-              (g) => (
-                <option key={g} value={g}>
-                  {g} {g > 1 ? 'guests' : 'guest'}
-                </option>
-              ),
-            )}
+            {Array.from({ length: room.capacity }, (_, i) => i + 1).map((g) => (
+              <option key={g} value={g}>
+                {g} kishi
+              </option>
+            ))}
           </select>
         </div>
 
-        {n < 1 && (
-          <div className="notice err">
-            Check-out must be after check-in.
-          </div>
-        )}
-        {avail && !avail.available && n >= 1 && (
-          <div className="notice err">
-            Fully booked for these dates — try other nights.
-          </div>
-        )}
-        {avail && avail.available && (
-          <div className="notice ok">
-            {avail.remaining} room{avail.remaining > 1 ? 's' : ''} available for
-            these dates.
-          </div>
-        )}
-
-        <button className="btn" type="submit" disabled={!canSubmit}>
-          {submitting ? 'Reserving…' : 'Confirm reservation →'}
+        <button className="btn btn-lg" type="submit">
+          Buyurtma berish →
         </button>
+        <p
+          style={{
+            marginTop: 14,
+            fontSize: '0.85rem',
+            color: 'var(--ink-faint)',
+          }}
+        >
+          Hozircha to‘lov talab qilinmaydi — to‘lov kelganda amalga oshiriladi.
+        </p>
       </div>
 
       <aside className="summary">
@@ -196,31 +191,31 @@ export function BookingForm({ hotel, room }: { hotel: Hotel; room: Room }) {
 
         <div style={{ marginTop: 24 }}>
           <div className="sline">
-            <span className="sl">Room</span>
+            <span className="sl">Xona</span>
             <span>{room.type}</span>
           </div>
           <div className="sline">
-            <span className="sl">Where</span>
+            <span className="sl">Manzil</span>
             <span>
               {hotel.city}, {hotel.region}
             </span>
           </div>
           <div className="sline">
-            <span className="sl">Dates</span>
+            <span className="sl">Sana</span>
             <span>
               {checkIn} → {checkOut}
             </span>
           </div>
           <div className="sline">
             <span className="sl">
-              {yen(room.pricePerNight)} × {n} night{n === 1 ? '' : 's'}
+              {yen(room.pricePerNight)} × {n} kecha
             </span>
             <span>{yen(total)}</span>
           </div>
         </div>
 
         <div className="stotal">
-          <span className="label">Total</span>
+          <span className="label">Jami</span>
           <span className="t">{yen(total)}</span>
         </div>
       </aside>

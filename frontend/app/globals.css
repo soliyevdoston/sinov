@@ -548,6 +548,10 @@ a {
   opacity: 0.4;
   cursor: not-allowed;
 }
+.btn-lg {
+  padding: 18px 34px;
+  font-size: 0.74rem;
+}
 .btn.ghost {
   background: transparent;
   color: var(--ink);
@@ -833,9 +837,31 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-jp), serif;
   font-size: 3rem;
   margin: 0 auto 32px;
+  box-shadow: 0 14px 40px rgba(191, 65, 40, 0.32);
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.pop {
+  animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.confirm h1 {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+.confirm .confirm-card {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
 }
 .confirm h1 {
   font-size: 2.6rem;

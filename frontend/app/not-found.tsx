@@ -7,13 +7,13 @@ export default function NotFound() {
         <div className="seal jp" style={{ background: 'var(--ink)' }}>
           無
         </div>
-        <h1>Nothing here.</h1>
+        <h1>Sahifa topilmadi</h1>
         <p style={{ color: 'var(--ink-soft)', marginTop: 12 }}>
-          The page or stay you’re looking for doesn’t exist.
+          Siz qidirayotgan sahifa yoki maskan mavjud emas.
         </p>
         <div style={{ marginTop: 28 }}>
           <Link href="/" className="btn">
-            ← Back home
+            ← Bosh sahifa
           </Link>
         </div>
       </section>
