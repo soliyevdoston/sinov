@@ -60,8 +60,6 @@ export default function HomePage() {
           ))}
         </div>
 
-        <hr className="rule" />
-
         <HotelExplorer hotels={hotels} regions={regions} />
       </div>
     </main>

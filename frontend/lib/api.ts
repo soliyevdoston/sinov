@@ -61,7 +61,8 @@ export const HOTELS: Hotel[] = [
     ],
     fromPrice: 38000,
     tone: '#1f3a34',
-    image: 'https://loremflickr.com/1600/1100/hotel,room,bed/?lock=1',
+    image:
+      'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80&auto=format&fit=crop',
     rooms: [
       { id: 'tsuki', type: 'Bog‘ tatami xonasi', typeJp: '庭の間', capacity: 2, pricePerNight: 38000 },
       { id: 'kaze', type: 'Burchak lyuks', typeJp: '角の間', capacity: 3, pricePerNight: 56000 },
@@ -89,7 +90,8 @@ export const HOTELS: Hotel[] = [
     ],
     fromPrice: 24000,
     tone: '#1d4e63',
-    image: 'https://loremflickr.com/1600/1100/hotel,room,bed/?lock=2',
+    image:
+      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1600&q=80&auto=format&fit=crop',
     rooms: [
       { id: 'nami', type: 'Dengiz xonasi', typeJp: '海の部屋', capacity: 2, pricePerNight: 24000 },
       { id: 'hama', type: 'Plaj lyuks', typeJp: '浜の間', capacity: 4, pricePerNight: 41000 },
@@ -116,7 +118,8 @@ export const HOTELS: Hotel[] = [
     ],
     fromPrice: 31000,
     tone: '#3a3550',
-    image: 'https://loremflickr.com/1600/1100/hotel,room,bed/?lock=3',
+    image:
+      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1600&q=80&auto=format&fit=crop',
     rooms: [
       { id: 'mine', type: 'Tog‘ tatami xonasi', typeJp: '山の間', capacity: 2, pricePerNight: 31000 },
       { id: 'taki', type: 'Rotenburo xonasi', typeJp: '露天の間', capacity: 2, pricePerNight: 49000 },
@@ -144,7 +147,8 @@ export const HOTELS: Hotel[] = [
     ],
     fromPrice: 19000,
     tone: '#4a3328',
-    image: 'https://loremflickr.com/1600/1100/hotel,room,bed/?lock=4',
+    image:
+      'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1600&q=80&auto=format&fit=crop',
     rooms: [
       { id: 'roji', type: 'Ko‘cha xonasi', typeJp: '路地の間', capacity: 1, pricePerNight: 19000 },
       { id: 'akari', type: 'Loft xona', typeJp: '中二階', capacity: 2, pricePerNight: 28000 },
@@ -171,7 +175,8 @@ export const HOTELS: Hotel[] = [
     ],
     fromPrice: 45000,
     tone: '#2c4a2e',
-    image: 'https://loremflickr.com/1600/1100/hotel,room,bed/?lock=5',
+    image:
+      'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1600&q=80&auto=format&fit=crop',
     rooms: [
       { id: 'eda', type: 'Shox-shabba xonasi', typeJp: '梢の間', capacity: 2, pricePerNight: 45000 },
       { id: 'ne', type: 'Alohida uy lyuks', typeJp: '離れ小屋', capacity: 4, pricePerNight: 78000 },
@@ -198,7 +203,8 @@ export const HOTELS: Hotel[] = [
     ],
     fromPrice: 22000,
     tone: '#6b5536',
-    image: 'https://loremflickr.com/1600/1100/hotel,room,bed/?lock=6',
+    image:
+      'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=80&auto=format&fit=crop',
     rooms: [
       { id: 'kaze2', type: 'Qumtepa xonasi', typeJp: '砂丘の間', capacity: 2, pricePerNight: 22000 },
       { id: 'hi', type: 'Ufq lyuks', typeJp: '水平線の間', capacity: 3, pricePerNight: 39000 },

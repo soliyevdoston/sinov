@@ -353,23 +353,48 @@ a {
 
 /* stats band (on paper, below hero) */
 .hero-meta {
-  display: flex;
-  gap: 56px;
-  flex-wrap: wrap;
-  padding: 44px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-top: 0;
+}
+.hero-meta .stat {
+  position: relative;
+  padding: 40px 30px;
+  border-left: 1px solid var(--line);
+  transition: background 0.3s;
+}
+.hero-meta .stat:first-child {
+  border-left: 0;
+  padding-left: 2px;
+}
+.hero-meta .stat:hover {
+  background: var(--paper-2);
 }
 .hero-meta .stat .n {
-  font-size: 2.4rem;
+  font-size: 2.9rem;
   font-weight: 500;
   line-height: 1;
+  letter-spacing: -0.01em;
 }
 .hero-meta .stat .l {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--font-mono), monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.24em;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ink-faint);
-  margin-top: 8px;
+  margin-top: 14px;
+}
+.hero-meta .stat .l::before {
+  content: '';
+  width: 14px;
+  height: 1px;
+  background: var(--shu);
+  flex: 0 0 auto;
 }
 
 /* ---------- section header ---------- */
@@ -502,15 +527,19 @@ a {
   text-align: right;
 }
 .hrow .hprice .from {
+  display: block;
   font-family: var(--font-mono), monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
   color: var(--ink-faint);
   text-transform: uppercase;
+  margin-bottom: 6px;
 }
 .hrow .hprice .amt {
-  font-size: 1.35rem;
-  font-weight: 500;
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 .hrow .arrow {
   color: var(--shu);
@@ -932,7 +961,20 @@ a {
     display: none;
   }
   .hero-meta {
-    gap: 32px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-meta .stat {
+    padding: 26px 18px;
+  }
+  .hero-meta .stat:nth-child(odd) {
+    border-left: 0;
+    padding-left: 2px;
+  }
+  .hero-meta .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .hero-meta .stat .n {
+    font-size: 2.3rem;
   }
   .detail-hero,
   .form-grid {
